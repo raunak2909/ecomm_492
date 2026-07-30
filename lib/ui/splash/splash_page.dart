@@ -1,0 +1,67 @@
+import 'dart:async';
+
+import 'package:ecomm_492/domain/constants/app_routes.dart';
+import 'package:flutter/material.dart';
+
+import '../user_on_boarding/pages/login_page.dart';
+
+
+class SplashPage extends StatefulWidget {
+
+  @override
+  State<SplashPage> createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    Timer(  Duration(seconds: 3), () {
+      Navigator.pushReplacementNamed(
+        context,
+        AppRoutes.PAGE_LOGIN
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.orange,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children:   [
+            Icon(
+              Icons.shopping_bag,
+              size: 90,
+              color: Colors.white,
+            ),
+            SizedBox(height: 20),
+            Text(
+              "ShopEasy",
+              style: TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            SizedBox(height: 10),
+            Text(
+              "Your Shopping Partner",
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.white70,
+              ),
+            ),
+            SizedBox(height: 40),
+            CircularProgressIndicator(
+              color: Colors.white,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
