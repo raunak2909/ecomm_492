@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:ecomm_492/domain/constants/app_constants.dart';
 import 'package:ecomm_492/domain/constants/app_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../user_on_boarding/pages/login_page.dart';
 
@@ -17,10 +19,20 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
 
-    Timer(  Duration(seconds: 3), () {
+    Timer(  Duration(seconds: 3), () async {
+
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      String token = prefs.getString(AppConstants.PREF_TOKEN_KEY) ?? "";
+
+      String nextPage = AppRoutes.PAGE_LOGIN;
+
+      if(token.isNotEmpty){
+        nextPage = AppRoutes.PAGE_DASHBOARD;
+      }
+
       Navigator.pushReplacementNamed(
         context,
-        AppRoutes.PAGE_LOGIN
+        nextPage
       );
     });
   }

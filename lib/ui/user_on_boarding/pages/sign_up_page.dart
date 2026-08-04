@@ -273,6 +273,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           }
                         },
                         child: isLoading ? Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             SizedBox(
                               width: 20,

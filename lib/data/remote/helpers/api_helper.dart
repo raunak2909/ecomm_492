@@ -2,16 +2,35 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:ecomm_492/data/remote/helpers/app_exception.dart';
+import 'package:ecomm_492/domain/constants/app_constants.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiHelper {
   getAPI() {}
 
-  Future<dynamic> postAPI({required String url, Map<String, dynamic>? mBodyParams}) async {
+  Future<dynamic> postAPI({
+    required String url,
+    Map<String, dynamic>? mBodyParams,
+    bool isAuth = false,
+    Map<String, String>? mHeaders
+  }) async {
+
+    if(!isAuth){
+      mHeaders ??= {};
+
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      String token = prefs.getString(AppConstants.PREF_TOKEN_KEY) ?? "";
+      mHeaders["Authorization"] = "Bearer $token";
+    }
+
+
+
     try {
       var response = await http.post(
         Uri.parse(url),
         body: mBodyParams != null ? jsonEncode(mBodyParams) : null,
+        headers: mHeaders
       );
       return returnResponse(response);
     } on SocketException catch (e) {
